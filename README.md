@@ -27,15 +27,19 @@ Si el puerto `3000` ya está ocupado, no inicies una segunda instancia: revisa e
 
 ```text
 .
+├── .gitignore
 ├── db.json
 ├── package.json
+├── package-lock.json
 ├── README.md
+├── documentaci_n_del_proyecto_api_rest_y_cliente_web.md
+├── Taller API REST - Gestion Academica.postman_collection.json
 ├── public/
 │   ├── api.js       # Peticiones fetch y respuestas HTTP
 │   ├── app.js       # Interfaz, validación y renderizado
 │   ├── index.html   # Estructura de la página
 │   └── styles.css   # Estilos
-└── evidencias/      # Capturas de la aplicación y sus pruebas
+└── evidencias/      # Capturas de la aplicación y logs del servidor
 ```
 
 La capa HTTP se mantiene en `public/api.js`; `public/app.js` gestiona la interfaz y usa `ApiClient`, sin llamar directamente a `fetch`.
@@ -65,21 +69,20 @@ Utiliza datos de prueba y no elimines registros académicos existentes durante l
 
 ## Evidencias
 
-Las evidencias actuales se encuentran en `evidencias/`:
+Las evidencias de ejecución se encuentran en `evidencias/`:
 
-- [`cliente-gestion-academica.png`](evidencias/cliente-gestion-academica.png): página servida localmente.
-- [`ejecucion-cliente-servidor.png`](evidencias/ejecucion-cliente-servidor.png): captura del cliente y la salida real de la terminal del servidor durante la misma sesión, con respuestas `200`, `201` y `404`.
-- [`json-server.log`](evidencias/json-server.log): salida de consola capturada durante esa sesión.
+### Ejecución simultánea: cliente web y logs de `json-server`
 
-La salida registrada también contiene las operaciones de alta, cambio de estado y eliminación hechas desde la interfaz. Se comprobó que el registro temporal apareció y cambió en `db.json`, y luego se eliminó; el archivo quedó con los tres aprendices de ejemplo.
+![Ejecución cliente y servidor](evidencias/ejecucion-cliente-servidor.png)
 
-## Git y entrega remota
+### Vista general del cliente web
 
-El proyecto debe publicarse en GitHub, GitLab o Bitbucket. Tras crear el repositorio remoto vacío, vincúlalo e incluye los commits realizados:
+![Cliente web de gestión académica](evidencias/cliente-gestion-academica.png)
 
-```bash
-git remote add origin <URL_DEL_REPOSITORIO>
-git push -u origin main
-```
+- Registro completo de consola capturado durante la sesión de pruebas: [`evidencias/json-server.log`](evidencias/json-server.log).
+- La salida registrada incluye operaciones reales de consulta (`200 OK`), creación (`201 Created`), actualización parcial de estado (`PATCH`), eliminación (`DELETE`) y prueba controlada de recurso inexistente (`404 Not Found`), verificando la persistencia directa en `db.json`.
 
-No agregues `node_modules/`: está excluido mediante `.gitignore`. Incluye `db.json`, el código fuente, las instrucciones y las evidencias requeridas.
+## Notas del repositorio
+
+- `node_modules/` está excluido mediante `.gitignore`.
+- El repositorio incluye `db.json`, el código fuente modular en `public/`, la colección de pruebas de Postman, la documentación técnica y las evidencias de ejecución.

@@ -12,7 +12,7 @@ const relatedData = {
     matriculas: []
 };
 
-// Metadatos amigables por recurso (mantiene compatibilidad total con message.json)
+// Metadatos amigables por recurso (mantiene compatibilidad total con db.json)
 const ENDPOINT_META = {
     programas: {
         singular: "Programa",
@@ -138,7 +138,7 @@ const Toast = typeof Swal !== "undefined"
         timer: 2800,
         timerProgressBar: true,
         customClass: {
-            popup: "dentix-swal-toast"
+            popup: "app-swal-toast"
         },
         didOpen: (toastEl) => {
             toastEl.onmouseenter = Swal.stopTimer;
@@ -244,7 +244,7 @@ btnRefresh.addEventListener("click", () => {
     });
 });
 
-// Detectar campos y tipos reales desde message.json sin perder columnas por registros incompletos
+// Detectar campos y tipos reales desde db.json sin perder columnas por registros incompletos
 function detectSchema(data) {
     const meta = getEndpointMeta();
     const fieldSet = new Set();
@@ -437,7 +437,7 @@ async function runControlled404Test() {
                     icon: "warning",
                     confirmButtonText: "Entendido",
                     confirmButtonColor: "#0284C7",
-                    customClass: { popup: "dentix-swal-modal" }
+                    customClass: { popup: "app-swal-modal" }
                 });
             } else {
                 showToast(`404 Not Found: ${endpointPath} no existe`, "warning");
@@ -1204,7 +1204,7 @@ form.addEventListener("submit", async (e) => {
                         icon: "warning",
                         confirmButtonText: "Entendido",
                         confirmButtonColor: "#0284C7",
-                        customClass: { popup: "dentix-swal-modal" }
+                        customClass: { popup: "app-swal-modal" }
                     });
                 } else {
                     showToast(`El documento ${payload.documento} ya está registrado.`, "warning");
@@ -1311,10 +1311,12 @@ window.deleteRecord = async (id) => {
             confirmButtonColor: "#E11D48",
             cancelButtonColor: "#64748B",
             customClass: {
-                popup: "dentix-swal-modal"
+                popup: "app-swal-modal"
             }
         });
         confirmed = result.isConfirmed;
+    } else {
+        confirmed = window.confirm(`¿Eliminar ${meta.singular.toLowerCase()} "${displayName}" (ID #${id})? Esta acción no se puede deshacer.`);
     }
 
     if (!confirmed) return;
