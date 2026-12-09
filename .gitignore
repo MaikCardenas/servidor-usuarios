@@ -1,0 +1,11 @@
+# Dependencias instaladas localmente
+node_modules/
+
+# Archivos temporales y del sistema operativo
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
+
+# Configuración local del editor
+.vscode/

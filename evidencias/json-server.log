@@ -1,0 +1,40 @@
+
+> servidor-usuarios@1.0.0 start
+> json-server --watch db.json --port 3000
+
+
+  \{^_^}/ hi!
+
+  Loading db.json
+  Done
+
+  Resources
+  http://localhost:3000/programas
+  http://localhost:3000/aprendices
+  http://localhost:3000/instructores
+  http://localhost:3000/cursos
+  http://localhost:3000/matriculas
+  http://localhost:3000/calificaciones
+
+  Home
+  http://localhost:3000
+
+  Type s + enter at any time to create a snapshot of the database
+  Watching...
+
+[0mGET /programas [36m304[0m 10.489 ms - -[0m
+[0mGET /aprendices [32m200[0m 3.072 ms - -[0m
+[0mPATCH /aprendices/aTmH1VS [32m200[0m 8.956 ms - 272[0m
+[0mGET /aprendices [32m200[0m 2.634 ms - -[0m
+[0mDELETE /aprendices/aTmH1VS [32m200[0m 5.798 ms - 2[0m
+[0mGET /aprendices [32m200[0m 2.657 ms - 847[0m
+[0mGET /aprendices [36m304[0m 2.785 ms - -[0m
+[0mPOST /aprendices [32m201[0m 14.237 ms - 270[0m
+[0mGET /aprendices [32m200[0m 3.059 ms - -[0m
+[0mPATCH /aprendices/-8gJsgo [32m200[0m 3.634 ms - 272[0m
+[0mGET /aprendices [32m200[0m 2.458 ms - -[0m
+[0mDELETE /aprendices/-8gJsgo [32m200[0m 2.205 ms - 2[0m
+[0mGET /aprendices [32m200[0m 2.789 ms - 847[0m
+[0mGET /aprendices/999999 [33m404[0m 3.468 ms - 2[0m
+[0mGET /aprendices [32m200[0m 2.984 ms - 847[0m
+[0mGET /aprendices/999999 [33m404[0m 2.602 ms - 2[0m
