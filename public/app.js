@@ -953,6 +953,7 @@ function getTableColumns() {
 function renderTable(items, isConnectionError = false) {
     const meta = getEndpointMeta();
     const searchTerm = searchInput.value.trim();
+    tableWrapper.classList.add("responsive-table-wrapper");
 
     // Actualizar contador de registros en el encabezado de tabla
     if (searchTerm) {
@@ -1038,17 +1039,17 @@ function renderTable(items, isConnectionError = false) {
 
         return `
         <tr class="transition-colors hover:bg-sky-50/40 ${isEditingRow ? "row-editing" : ""} ${isLowGradeRow ? "row-low-grade" : ""}">
-            <td class="px-5 py-3.5 whitespace-nowrap">
+            <td data-label="ID" class="px-5 py-3.5 whitespace-nowrap">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 text-slate-600 border border-slate-200/70">
                     #${escapeHtml(item.id)}
                 </span>
             </td>
             ${columns.map((col) => `
-                <td class="px-5 py-3.5 align-middle">
+                <td data-label="${escapeHtml(col.label)}" class="px-5 py-3.5 align-middle">
                     ${col.render(item)}
                 </td>
             `).join("")}
-            <td class="px-5 py-3.5 whitespace-nowrap text-right">
+            <td data-label="Acciones" class="px-5 py-3.5 whitespace-nowrap text-right">
                 <div class="inline-flex items-center justify-end gap-1.5">
                     ${patchActionBtn}
                     <button type="button"

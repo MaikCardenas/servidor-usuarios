@@ -151,6 +151,73 @@ h1, h2, h3, .font-display {
     background-color: rgba(255, 228, 230, 0.8) !important;
 }
 
+@media (max-width: 640px) {
+    #table-wrapper.responsive-table-wrapper {
+        overflow-x: hidden;
+    }
+
+    .responsive-table-wrapper table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .responsive-table-wrapper thead {
+        display: none;
+    }
+
+    .responsive-table-wrapper tbody {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+
+    .responsive-table-wrapper tbody tr {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        gap: 0.75rem;
+        padding: 0.8rem;
+        border: 1px solid var(--dentix-border);
+        border-radius: 0.9rem;
+    }
+
+    .responsive-table-wrapper tbody td {
+        display: grid;
+        grid-template-columns: minmax(5.5rem, 0.4fr) minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.75rem;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .responsive-table-wrapper tbody td .whitespace-nowrap,
+    .responsive-table-wrapper tbody td .truncate {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .responsive-table-wrapper .action-tooltip::before,
+    .responsive-table-wrapper .action-tooltip::after {
+        display: none;
+    }
+
+    .responsive-table-wrapper tbody td[data-label]::before {
+        color: #64748B;
+        content: attr(data-label);
+        font-size: 0.625rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+}
+
 /* Animación suave de entrada */
 @keyframes fadeSlideUp {
     from {
