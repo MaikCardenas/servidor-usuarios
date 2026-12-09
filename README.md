@@ -82,6 +82,38 @@ Las evidencias de ejecución se encuentran en `evidencias/`:
 - Registro completo de consola capturado durante la sesión de pruebas: [`evidencias/json-server.log`](evidencias/json-server.log).
 - La salida registrada incluye operaciones reales de consulta (`200 OK`), creación (`201 Created`), actualización parcial de estado (`PATCH`), eliminación (`DELETE`) y prueba controlada de recurso inexistente (`404 Not Found`), verificando la persistencia directa en `db.json`.
 
+## Flujo de trabajo de ramas (Git)
+
+El desarrollo y la publicación de cambios siguen un orden progresivo entre tres ramas:
+
+```text
+QA  ──▶  develop  ──▶  main
+```
+
+1. **`QA`**: rama de validación inicial y pruebas donde se registran y verifican primero los cambios nuevos.
+2. **`develop`**: rama de integración donde se consolidan los cambios validados desde `QA`.
+3. **`main`**: rama principal y estable lista para entrega/producción, actualizada únicamente con los cambios integrados desde `develop`.
+
+### Orden estándar para publicar cambios
+
+```bash
+# 1. Registrar y subir cambios primero en QA
+git checkout QA
+git add .
+git commit -m "tipo: descripción del cambio"
+git push origin QA
+
+# 2. Integrar QA en develop y subir
+git checkout develop
+git merge QA
+git push origin develop
+
+# 3. Integrar develop en main y subir
+git checkout main
+git merge develop
+git push origin main
+```
+
 ## Notas del repositorio
 
 - `node_modules/` está excluido mediante `.gitignore`.
