@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Gestión Académica — Cliente REST
 
 Aplicación web de gestión académica que utiliza HTML, CSS y JavaScript para consumir una API REST simulada con `json-server`. Los datos se guardan en `db.json`.
@@ -84,6 +83,3 @@ git push -u origin main
 ```
 
 No agregues `node_modules/`: está excluido mediante `.gitignore`. Incluye `db.json`, el código fuente, las instrucciones y las evidencias requeridas.
-=======
-# servidor-usuarios
->>>>>>> 8eea542b0315ae873e5496f2617193e243df7d6f
