@@ -399,6 +399,32 @@ footer {
 }
 
 @media (max-width: 640px) {
+    #endpoint-tabs.tabs-scroll {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    #endpoint-tabs .tab {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: 0.45rem;
+        padding: 0.65rem 0.55rem;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    #endpoint-tabs .tab span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
     #table-wrapper.responsive-table-wrapper {
         overflow-x: hidden;
     }
@@ -462,6 +488,12 @@ footer {
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
+    }
+}
+
+@media (max-width: 360px) {
+    #endpoint-tabs.tabs-scroll {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
