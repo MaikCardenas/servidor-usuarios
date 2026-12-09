@@ -1,0 +1,80 @@
+{
+  "info": {
+    "_postman_id": "9ae878d3-6553-4ba3-b3fb-91e3e4a40b26",
+    "name": "Taller API REST - Gestion Academica",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60426081",
+    "_collection_link": "https://go.postman.co/collection/60426081-9ae878d3-6553-4ba3-b3fb-91e3e4a40b26?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar Programas (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/programas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "programas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Programas (POST)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Desarrollo de Videojuegos\",\n    \"codigo\": \"228120\",\n    \"nivel\": \"Tecnologo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/programas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "programas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Programa (PUT)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Programa (DELETE)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
